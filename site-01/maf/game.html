@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kriya Khel — A Hindi Verbs Game</title>
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="page">
+<header>
+<h1>kriya Khel <span style="font-weight:400;font-size:0.55em;opacity:0.75;vertical-align:middle;">— A Hindi Verbs Game</span></h1>
+<p>Learn common Hindi action verbs. Match each Hindi verb to its English meaning.</p>
+<a href="../index.html" style="text-decoration:underline;color:var(--text-muted);font-size:0.9rem;">Back to home</a>
+</header>
+
+<section id="start-screen" class="card">
+<h2>Welcome to kriya Khel!</h2>
+<p>Verbs are the engine of every sentence. Learn the most common Hindi action words, level by level.</p>
+<button id="start-btn" class="btn">Start Playing</button>
+</section>
+
+<section id="game-screen" class="card" hidden>
+<div class="hud">
+<div>Score: <span id="score">0</span></div>
+<div>Level: <span id="level">1</span> / 5</div>
+<div>Streak: <span id="streak">0</span></div>
+<div id="timer" class="timer"></div>
+</div>
+<div class="progress" id="progress">Question 1 of 5</div>
+<div id="feedback" class="feedback"></div>
+<div class="phrase" id="phrase">खाना</div>
+<div class="translit" id="translit">khaana</div>
+<div id="choices" class="choices"></div>
+<button id="next-btn" class="btn" hidden>Next Verb</button>
+</section>
+
+<section id="result-screen" class="card" hidden>
+<h2 id="result-title">Game Complete!</h2>
+<p id="result-message"></p>
+<div class="big-score" id="final-score">Score: 0</div>
+<button id="restart-btn" class="btn">Play Again</button>
+</section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

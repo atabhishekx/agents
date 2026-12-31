@@ -1,0 +1,110 @@
+/* kriya Khel — Hindi Verbs game-specific styles */
+:root {
+  --game-accent: #a855f7;
+  --game-accent-hover: #9333ea;
+}
+
+.btn {
+  background: var(--game-accent);
+}
+
+.btn:hover {
+  background: var(--game-accent-hover);
+}
+
+.phrase {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin: 1rem 0 0.25rem 0;
+  letter-spacing: 0.05em;
+}
+
+.translit {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.choice-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.choice-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--game-accent);
+}
+
+.choice-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.choice-btn.correct {
+  background: var(--correct);
+  color: #003b1a;
+  border-color: var(--correct);
+}
+
+.choice-btn.wrong {
+  background: var(--wrong);
+  color: #ffffff;
+  border-color: var(--wrong);
+}
+
+.timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.progress {
+  margin: 0.75rem 0 1rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.feedback {
+  margin-bottom: 1rem;
+  min-height: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.big-score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--game-accent);
+  text-align: center;
+  margin: 1rem 0;
+}
+
+@media (max-width: 480px) {
+  .phrase {
+    font-size: 2.25rem;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}

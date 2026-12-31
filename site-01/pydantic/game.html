@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>संख्या खेल — Hindi Numbers Game</title>
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="page">
+<header class="card">
+<h1>संख्या खेल <span class="subtitle">Hindi Numbers</span></h1>
+<p class="muted">Learn to count in Hindi. Match the Hindi word to its number.</p>
+<a href="../index.html" class="btn btn--ghost" style="margin-top:1rem;">&larr; Back to index</a>
+</header>
+
+<section class="card" id="game-board" style="display:none;">
+<div class="stats-row">
+<div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+<div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="level">1</span></div>
+<div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="streak">0</span></div>
+</div>
+
+<div id="feedback" class="feedback"></div>
+
+<div class="prompt-card">
+<div class="hindi-word" id="hindi-word">—</div>
+<div class="hindi-translit" id="hindi-translit">—</div>
+<p class="prompt-hint">What number is this?</p>
+</div>
+
+<div class="choices" id="choices"></div>
+
+<div class="progress" id="progress"><div class="progress-bar"></div></div>
+<div class="level-info" id="level-info">Level 1: numbers 1 &mdash; 10</div>
+</section>
+
+<section class="card" id="start-screen">
+<h2>Ready to play?</h2>
+<p>Each round shows a Hindi number word. Pick the matching Arabic numeral from four choices.</p>
+<p class="muted">Correct answers earn points and raise your streak. Get it wrong and your streak resets.</p>
+<button class="btn" id="start-btn">Start Game</button>
+</section>
+
+<section class="card" id="end-screen" style="display:none;">
+<h2>Game Complete!</h2>
+<p class="result-text" id="result-text">You scored <span id="final-score">0</span> points.</p>
+<button class="btn" id="restart-btn">Play Again</button>
+</section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@
 import "./env.ts";
 import { join, dirname } from "node:path";
 import { mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
+import { createOpenAI } from "@ai-sdk/openai";
 import { Agent } from "@mastra/core/agent";
 import { boardTools, makeFilesystem, WORKSPACE } from "./tools.ts";
 import { resetBoard, addGoal, claimTodo, showBoard, BOARD_PATH } from "./board.ts";
@@ -63,12 +64,17 @@ if (TASK_ID === null) {
     `When the work is built and checked, mark task #${TASK_ID} itself done with complete_task, then stop.`;
 }
 
+const nvidia = createOpenAI({
+  baseURL: "https://integrate.api.nvidia.com/v1",
+  apiKey: process.env.NVIDIA_API_KEY,
+});
+
 const filesystem = makeFilesystem(WORK_DIR);
 const worker = new Agent({
   id: "worker",
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: "openai/" + (process.env.WORKER_MODEL ?? "gpt-5.4-mini"),
+  model: nvidia.chat(process.env.WORKER_MODEL ?? "nvidia/nemotron-3.5-super-vl-120b-a12b"),
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 

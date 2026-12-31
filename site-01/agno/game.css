@@ -1,0 +1,81 @@
+.option {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,0.35);
+}
+
+.option:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.option:active {
+  transform: translateY(0);
+}
+
+.option.correct {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #003b1a;
+  box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.35);
+}
+
+.option.wrong {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #ffffff;
+  box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.35);
+}
+
+.swatch {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  margin: 0 auto 0.6rem auto;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+}
+
+#target .swatch {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem auto;
+  border-width: 3px;
+}
+
+#feedback.correct, #feedback.wrong {
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  animation: feedback-flash 0.5s ease-in-out;
+  margin: 0 auto;
+  max-width: fit-content;
+}
+
+#feedback.correct {
+  background: var(--correct);
+  color: #003b1a;
+}
+
+#feedback.wrong {
+  background: var(--wrong);
+  color: #ffffff;
+}
+
+#next-btn {
+  margin-top: 1rem;
+}
+
+.hud > div {
+  text-align: center;
+}

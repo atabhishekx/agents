@@ -1,0 +1,287 @@
+The user wants a single HTML file, index.html, for a web arcade landing page teaching Hindi. Requirements:
+
+1. Link shared house style: <link rel="stylesheet" href="common.css"> in head.
+2. Short friendly introduction, then games as inviting menu.
+3. Link each game to exact folders:
+   - "Namaste! — A Hindi Greetings Game" -> strands/game.html
+   - "संख्या खेल — Hindi Numbers Game" -> pydantic/game.html
+   - "Colour Quest — Learn Hindi Colours" -> agno/game.html
+   - "Desi Bites — Hindi Food &amp; Drink" -> mastra/game.html (note: user wrote &amp; in text, but in HTML I should probably use "Desi Bites — Hindi Food & Drink" or escape properly. Since it's HTML content, I can write "Food &amp; Drink" or just "Food & Drink". The user specifically wrote &amp; in the list, so to be safe I'll use &amp; in the HTML text or just & which is valid in HTML5 text content? Actually & in text content should be escaped as &amp;. I'll use &amp;.)
+4. Self-contained and local: no frameworks, no external assets, opens straight from disk. So inline CSS? But they said link common.css in head. That's fine, it's a link to local file. No external assets means no CDN, no images from web. I can use inline SVG or CSS shapes if needed, but better keep it simple. Since common.css is linked but not provided, I should write HTML that assumes common.css exists. But to make it "self-contained and opens straight from disk", maybe I should include internal styles too? The instruction says "Link the shared house style in the head with <link rel="stylesheet" href="common.css">." So I must include that link. I can also add a <style> block for fallback or additional styling? The user said "Output only the HTML document." No explanation. I can include a <style> block to make it look good even if common.css is missing, but the requirement specifically says link common.css. I'll include both: the link and maybe some inline styles? But "shared house style" implies common.css provides the look. However, since we don't have common.css, to make it welcoming on its own, I can add a <style> block with basic styling. But would that violate "no external assets"? No, inline CSS is fine. I'll add internal CSS to make it themed and welcoming, plus the link to common.css.
+
+Structure:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Arcade — Namaste!</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* optional internal styling */
+</style>
+</head>
+<body>
+  <header>
+    <h1>हिन्दी आर्केड</h1> or "Hindi Arcade"
+    <p>Welcome...</p>
+  </header>
+  <main>
+    <p>introduction</p>
+    <nav class="game-menu" aria-label="Games">
+      <ul>
+        <li><a href="strands/game.html">Namaste! — A Hindi Greetings Game</a></li>
+        <li><a href="pydantic/game.html">संख्या खेल — Hindi Numbers Game</a></li>
+        <li><a href="agno/game.html">Colour Quest — Learn Hindi Colours</a></li>
+        <li><a href="mastra/game.html">Desi Bites — Hindi Food &amp; Drink</a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
+
+Theming: Hindi, desi, arcade. Colors: saffron, white, green (Indian flag) maybe. Marigold orange, deep green. Welcoming.
+
+Use system fonts, no external assets. Maybe some emoji? Emoji are technically not external assets, they are unicode. Could use 🪔, 🎲, etc. But maybe keep text only to be safe? Emoji are fine.
+
+The user said "precise front-end designer. Return only the file contents asked for." So output exactly the HTML, no markdown fences, no explanation.
+
+I need to ensure valid HTML5.
+
+Let's write it.
+
+Title: "Hindi Arcade — Play & Learn"
+
+Intro: "Welcome to the Hindi Arcade! Step inside and explore short games that teach greetings, numbers, colours, and food in Hindi. Pick a game and start playing."
+
+Menu: maybe styled as cards or list. I'll add internal CSS for a cozy arcade feel.
+
+Since common.css is linked, I shouldn't override too much maybe, but I'll add a <style> with scoped classes. Actually to avoid conflict, I can just rely on common.css? But we don't know its contents. To ensure it looks welcoming standalone, I'll include internal styles using specific classes like .arcade-hub, .intro, .game-menu. That should be fine.
+
+Let's craft CSS:
+
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #fff7e6; color: #1a1a1a; margin: 0; padding: 2rem; line-height: 1.5; }
+.arcade-hub { max-width: 640px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: 2.5rem; margin: 0; color: #e65100; text-shadow: 2px 2px #ffcc80; }
+h1::after { content: " 🪔"; }
+.intro { font-size: 1.1rem; color: #4a4a4a; margin-bottom: 2rem; text-align: center; }
+.game-menu { display: flex; flex-direction: column; gap: 1rem; }
+.game-menu a { display: block; padding: 1.25rem 1.5rem; border-radius: 12px; background: #ffffff; border: 2px solid #ff9800; color: #e65100; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: transform .15s, box-shadow .15s; }
+.game-menu a:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,.12); background: #fff3e0; }
+.game-menu a:focus-visible { outline: 3px solid #ff9800; outline-offset: 4px; }
+
+Maybe add a small decorative divider using CSS.
+
+The Hindi title: "हिन्दी खेल घर" maybe. Or "Hindi Arcade". I'll use "Hindi Arcade" with Hindi subtitle.
+
+Let's keep it simple and clean.
+
+Check all links exactly:
+- strands/game.html
+- pydantic/game.html
+- agno/game.html
+- mastra/game.html
+
+Text exactly:
+"Namaste! — A Hindi Greetings Game"
+"संख्या खेल — Hindi Numbers Game"
+"Colour Quest — Learn Hindi Colours"
+"Desi Bites — Hindi Food &amp; Drink"
+
+I will write the last one as "Desi Bites — Hindi Food &amp; Drink" in HTML source.
+
+Ensure no markdown fences. Just raw HTML.
+
+Final output:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Arcade — Play &amp; Learn</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  :root {
+    --bg: #fff7e6;
+    --paper: #ffffff;
+    --accent: #e65100;
+    --accent-light: #ff9800;
+    --ink: #1a1a1a;
+    --muted: #4a4a4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .hub {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    color: var(--accent);
+    text-shadow: 2px 2px 0 rgba(255, 204, 128, 0.6);
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .intro {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+  .games {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .games a {
+    display: block;
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 2px solid var(--accent-light);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .games a:hover {
+    transform: translateY(-2px);
+    background: #fff3e0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  .games a:focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="hub">
+    <header>
+      <h1>Hindi Arcade 🪔</h1>
+      <p class="subtitle">हिन्दी खेल घर — A small web arcade for learning Hindi</p>
+    </header>
+    <p class="intro">Welcome! Step inside and play short, friendly games that teach Hindi greetings, numbers, colours, and food. Choose a game below and begin.</p>
+    <nav class="games" aria-label="Games">
+      <a href="strands/game.html">Namaste! — A Hindi Greetings Game</a>
+      <a href="pydantic/game.html">संख्या खेल — Hindi Numbers Game</a>
+      <a href="agno/game.html">Colour Quest — Learn Hindi Colours</a>
+      <a href="mastra/game.html">Desi Bites — Hindi Food &amp; Drink</a>
+    </nav>
+  </div>
+</body>
+</html>
+
+This seems good. No external assets. Linked common.css. Internal style for standalone look. Output only HTML. No markdown.<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Arcade — Play &amp; Learn</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  :root {
+    --bg: #fff7e6;
+    --paper: #ffffff;
+    --accent: #e65100;
+    --accent-light: #ff9800;
+    --ink: #1a1a1a;
+    --muted: #4a4a4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .hub {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    color: var(--accent);
+    text-shadow: 2px 2px 0 rgba(255, 204, 128, 0.6);
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .intro {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+  .games {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .games a {
+    display: block;
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 2px solid var(--accent-light);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .games a:hover {
+    transform: translateY(-2px);
+    background: #fff3e0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  .games a:focus-visible {
+    outline: 3px solid var(--accent-light);
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="hub">
+    <header>
+      <h1>Hindi Arcade 🪔</h1>
+      <p class="subtitle">हिन्दी खेल घर — A small web arcade for learning Hindi</p>
+    </header>
+    <p class="intro">Welcome! Step inside and play short, friendly games that teach Hindi greetings, numbers, colours, and food. Choose a game below and begin.</p>
+    <nav class="games" aria-label="Games">
+      <a href="strands/game.html">Namaste! — A Hindi Greetings Game</a>
+      <a href="pydantic/game.html">संख्या खेल — Hindi Numbers Game</a>
+      <a href="agno/game.html">Colour Quest — Learn Hindi Colours</a>
+      <a href="mastra/game.html">Desi Bites — Hindi Food &amp; Drink</a>
+    </nav>
+  </div>
+</body>
+</html>

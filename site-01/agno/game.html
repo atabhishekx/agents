@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Colour Quest — Learn Hindi Colours</title>
+  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="page">
+    <header class="card">
+      <nav style="margin-bottom:1rem;">
+        <a href="../index.html" class="btn--ghost" style="font-size:0.9rem;padding:0.4rem 0.8rem;">&larr; Back to home</a>
+      </nav>
+      <h1>Colour Quest</h1>
+      <p style="margin:0; color:var(--text-muted);">Learn the colours of Hindi &mdash; match the Hindi word to the right colour.</p>
+    </header>
+
+    <main class="card" style="max-width:640px; margin:0 auto;">
+      <div class="hud" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Score</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--accent);" id="score">0</div>
+        </div>
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Level</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--text);" id="level">1</div>
+        </div>
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Streak</div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--correct);" id="streak">0</div>
+        </div>
+      </div>
+
+      <div id="target" style="text-align:center; margin-bottom:2rem;">
+        <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">Which colour is this?</div>
+        <div id="hindi-word" style="font-size:3.5rem; font-weight:800; color:var(--text);">लाल</div>
+      </div>
+
+      <div id="options" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem;"></div>
+
+      <div id="feedback" style="margin-top:1.5rem; text-align:center; min-height:1.2rem;"></div>
+
+      <div style="margin-top:1.5rem; text-align:center;">
+        <button class="btn" id="next-btn" style="display:none;">Next Round</button>
+      </div>
+    </main>
+
+    <footer style="text-align:center; margin-top:2rem; color:var(--text-muted); font-size:0.85rem;">
+      &mdash; Colour Quest &mdash;
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

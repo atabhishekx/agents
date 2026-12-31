@@ -11,12 +11,12 @@ import { Agent } from "@mastra/core/agent";
 
 const agent = new Agent({
   id: "assistant",
-  name: "Assistant",
+  name: "gemini-mastra-agent",
   instructions: "You are a concise, friendly assistant. Reply in a single short sentence.",
-  model: "openai/gpt-5.4-mini",
+  model: "google/gemini-3.5-flash-lite",
 });
 
-const reply = await agent.generate("Say hello in Spanish.");
+const reply = await agent.generate("Say hello in Hindi.");
 console.log(reply.text);
 
 process.exit(0); // Mastra keeps its model connection pool open, so exit once the work is done

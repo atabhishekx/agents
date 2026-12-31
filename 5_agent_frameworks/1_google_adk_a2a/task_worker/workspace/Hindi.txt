@@ -1,0 +1,12 @@
+import requests
+
+def get_weather(city: str) -> str:
+    """किसी शहर का वर्तमान तापमान और हवा की गति प्राप्त करें (किसी API कुंजी की आवश्यकता नहीं है)।"""
+    geo = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": city, "count": 1}, timeout=10).json()
+    place = geo["results"][0]
+    w = requests.get(
+        "https://api.open-meteo.com/v1/forecast",
+        params={"latitude": place["latitude"], "longitude": place["longitude"], "current_weather": True},
+        timeout=10,
+    ).json()["current_weather"]
+    return f"{place['name']}: {w['temperature']}°C, हवा {w['windspeed']} किमी/घंटा"

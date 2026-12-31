@@ -1,5 +1,12 @@
-Welcome to the team.
+import requests
 
-Today we are building a small language tutor, one piece at a time. Each helper
-picks a single task from the shared board, does the work carefully, and marks
-the task as done. Read your task closely, take your time, and do your best.
+def get_weather(city: str) -> str:
+    """Get current temperature and wind for a city (no API key needed)."""
+    geo = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": city, "count": 1}, timeout=10).json()
+    place = geo["results"][0]
+    w = requests.get(
+        "https://api.open-meteo.com/v1/forecast",
+        params={"latitude": place["latitude"], "longitude": place["longitude"], "current_weather": True},
+        timeout=10,
+    ).json()["current_weather"]
+    return f"{place['name']}: {w['temperature']}°C, wind {w['windspeed']} km/h"

@@ -1,0 +1,136 @@
+:root {
+  --greet-accent: #8b5cf6;
+  --greet-accent-hover: #7c3aed;
+  --greet-glow: rgba(139, 92, 246, 0.35);
+}
+
+.page {
+  max-width: 700px;
+}
+
+header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 2rem;
+}
+
+header p {
+  color: var(--text-muted);
+}
+
+.timer {
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.hud {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.progress {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.phrase {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  margin: 1.5rem 0 0.25rem 0;
+  letter-spacing: 0.05em;
+}
+
+.translit {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.choice-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.choice-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.choice-btn.correct {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #003b1a;
+}
+
+.choice-btn.wrong {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #ffffff;
+}
+
+.choice-btn:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.feedback {
+  margin: 1rem 0 0.5rem 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  min-height: 1.5rem;
+}
+
+#next-btn {
+  width: 100%;
+}
+
+.big-score {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+  margin: 1rem 0;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1rem;
+  }
+  .phrase {
+    font-size: 2.4rem;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+  }
+}

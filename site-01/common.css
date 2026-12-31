@@ -1,0 +1,432 @@
+The user wants a single CSS file named common.css with specific requirements:
+
+1. Dark theme with tasteful accent color
+2. Good web-safe typography
+3. Generous spacing
+4. Reusable styles: page background, cards, buttons, headings, correct/wrong feedback flash (.correct, .wrong)
+5. Plain CSS only
+6. CSS custom properties on :root for palette reuse
+7. Output ONLY the CSS, no explanation, no markdown, no code fences
+
+Let me design a cohesive modern dark theme:
+
+Palette:
+- Background: deep slate/charcoal (#0f172a or #111827)
+- Surface/card: slightly lighter (#1e293b or #1f2937)
+- Accent: something vibrant but tasteful - maybe indigo/violet (#6366f1 or #8b5cf6) or a warm accent (#f59e0b). Let's go with a modern purple/indigo accent: #6366f1 (indigo-500) with hover states.
+- Text: #f1f5f9 (slate-100)
+- Muted text: #94a3b8 (slate-400)
+- Correct: green (#22c55e or #10b981)
+- Wrong: red (#ef4444 or #f87171)
+
+Typography: system-ui, -apple-system, sans-serif stack. Good web-safe.
+
+Components:
+- body: background, color, font-family, margin 0, min-height 100vh
+- .card: background surface, padding, border-radius, box-shadow, border
+- .btn / button: accent background, text, padding, border-radius, hover states
+- h1, h2, h3: headings styles
+- .correct / .wrong: feedback flash with colors and maybe animation
+
+Since they want "feedback flash", I should include animations or at least distinct background colors with padding/border-radius. Maybe a subtle pulse animation.
+
+Let's write clean CSS with custom properties on :root.
+
+Structure:
+:root {
+  --bg: #0b1021;
+  --surface: #131a2b;
+  --surface-hover: #1c2538;
+  --text: #e8eaf6;
+  --text-muted: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-text: #ffffff;
+  --border: #273046;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+  --radius: 12px;
+  --spacing: 1.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container or page wrapper? Maybe just body styles and utilities.
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  box-shadow: var(--shadow);
+}
+
+.btn, button {
+  ... 
+}
+
+Actually to avoid resetting all buttons maybe .btn class and button base. I'll do .btn and also style button generically but keep it scoped. Let's do .btn class primarily.
+
+.heading styles:
+h1 { font-size: 2.5rem; margin-bottom: ... }
+h2 { ... }
+
+.correct {
+  background: var(--correct);
+  color: #000; /* or white? green with white text */
+  ...
+}
+
+Wait, correct/wrong as feedback flash - probably inline elements or divs that flash. I'll make them display: inline-block, padding, border-radius, font-weight bold, and maybe an animation @keyframes flash.
+
+.wrong { background: var(--wrong); color: #fff; }
+
+Animation:
+@keyframes flash {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.correct, .wrong {
+  animation: flash 0.4s ease;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+But they might want it as a flash background for the whole page? "clear correct/wrong feedback flash using the classes .correct and .wrong" - likely just element styling. I'll include both element styles and maybe a page flash utility? Keep it simple: element styles with animation.
+
+Also include .game-container or .layout? Maybe a .wrapper for max-width centering.
+
+Let's add:
+.page { max-width: 800px; margin: 0 auto; padding: var(--spacing); }
+
+But user asked specifically: page background, cards, buttons, headings, feedback.
+
+I'll include:
+- :root vars
+- reset
+- body (page background)
+- .card
+- .btn (and button)
+- h1, h2, h3
+- .correct, .wrong
+- maybe .label, .input for form inputs since arcade games need inputs? Not required but nice. Keep focused.
+
+Let's write it out carefully.
+
+Accent color: #6366f1 is nice. Or #a855f7 (purple). Let's go with #6366f1 indigo.
+
+Colors:
+--bg: #0f172a
+--surface: #1e293b
+--surface-hover: #334155
+--text: #f8fafc
+--text-muted: #94a3b8
+--accent: #6366f1
+--accent-hover: #4f46e5
+--accent-glow: rgba(99, 102, 241, 0.2)
+--border: #334155
+--correct: #22c55e
+--wrong: #ef4444
+--radius: 10px
+--shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)
+
+Typography:
+font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+h1: 2.5rem, font-weight 800, letter-spacing -0.02em
+h2: 1.875rem
+h3: 1.25rem
+
+.btn:
+inline-flex, items-center, justify-center, gap 0.5rem
+background var(--accent), color white, border none, padding 0.75rem 1.5rem, border-radius var(--radius), font-weight 600, font-size 1rem, cursor pointer, transition all 0.2s
+:hover background var(--accent-hover), transform translateY(-1px)
+:active transform translateY(0)
+:focus-visible outline 2px solid var(--accent), outline-offset 2px
+
+.card:
+background var(--surface), border 1px solid var(--border), border-radius var(--radius), padding 1.5rem, box-shadow var(--shadow)
+
+.correct:
+background var(--correct), color #022c22? Actually on green, white text is fine but maybe dark text for contrast. WCAG: #22c55e with white text ratio is around 3.6:1? Let's check roughly. Green #22c55e luminance is relatively high. White text might be okay but black text is safer. I'll use color: #000 for correct? Or keep white with a slightly darker green #15803d? But var is #22c55e. Let's use color: #fff for both correct/wrong for a "flash" look, but maybe add text-shadow. Actually for accessibility, dark text on bright green/red is better. I'll do color: #ffffff for wrong (red is dark enough), color: #003b1a for correct? That's inconsistent. Let's just use white text on both and add a subtle text-shadow for readability, or use rgba(0,0,0,0.75) for correct. Simpler: color: #fff; for both. It's a flash, not a paragraph. Fine.
+
+Actually let's make .correct and .wrong as classes that can be added to any element to flash it:
+.correct {
+  background-color: var(--correct) !important? No, don't use !important.
+  background: var(--correct);
+  color: #fff;
+}
+But if applied to a card, it overrides card background. That's probably intended for feedback.
+
+Animation:
+@keyframes pulse-feedback {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.correct, .wrong {
+  animation: pulse-feedback 0.5s ease-in-out;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-align: center;
+  display: inline-block;
+  min-width: 60px;
+}
+
+Input styles? Not required but helpful:
+input, select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+input:focus { outline: none; border-color: var(--accent); }
+
+Maybe add .sr-only? Not needed.
+
+Let's ensure no markdown, no code fences. Just raw CSS.
+
+Final check on requirements:
+- Single CSS file common.css (content only)
+- Dark theme: yes
+- Tasteful accent: indigo #6366f1
+- Web-safe typography: system font stack
+- Generous spacing: padding, margins, gaps
+- Reusable: page background (body), cards (.card), buttons (.btn/button), headings (h1-h3), feedback (.correct, .wrong)
+- Custom properties on :root: yes
+- Plain CSS only: yes
+- Output only CSS: yes
+
+I'll produce the CSS now.:root {
+  --bg: #0b1021;
+  --surface: #161d30;
+  --surface-hover: #1f283d;
+  --border: #2d3753;
+  --text: #e8eaf6;
+  --text-muted: #9aa3b8;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-glow: rgba(99, 102, 241, 0.35);
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --radius: 12px;
+  --shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
+  --spacing: 1.75rem;
+  --transition: 0.22s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--spacing);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+  box-shadow: var(--shadow);
+}
+
+.card + .card {
+  margin-top: 1rem;
+}
+
+.btn,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+
+.btn:hover,
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 8px var(--accent-glow);
+}
+
+.btn:active,
+button:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn--ghost,
+button--ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.btn--ghost:hover,
+button--ghost:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-muted);
+  margin: 0 0 1rem 0;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+input,
+select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.85rem;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.correct,
+.wrong {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  min-width: 70px;
+  animation: feedback-flash 0.5s ease-in-out;
+}
+
+.correct {
+  background: var(--correct);
+  color: #003b1a;
+}
+
+.wrong {
+  background: var(--wrong);
+  color: #ffffff;
+}
+
+@keyframes feedback-flash {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}

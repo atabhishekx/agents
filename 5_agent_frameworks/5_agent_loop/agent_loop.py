@@ -50,7 +50,7 @@ import qa_agent  # noqa: E402
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build a language-game arcade with the Week 5 team.")
-    parser.add_argument("--language", default="Spanish", help="the language to learn (default: Spanish)")
+    parser.add_argument("--language", default="Hindi", help="the language to learn (default: Hindi)")
     parser.add_argument("--skip", nargs="*", default=[], help="worker keys to leave out, e.g. --skip agno mastra")
     parser.add_argument("--dry-run", action="store_true", help="show the plan; do not run the agent")
     parser.add_argument("--no-open", action="store_true", help="do not open the finished site in a browser")

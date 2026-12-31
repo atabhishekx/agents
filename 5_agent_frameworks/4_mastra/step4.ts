@@ -20,7 +20,7 @@ const fileAgent = new Agent({
   id: "file-agent",
   name: "File Agent",
   instructions: "You can read and write files in your workspace. Use your tools to do what is asked.",
-  model: "openai/gpt-5.4-mini",
+  model: "google/gemini-3.5-flash-lite",
   tools: await filesystem.listTools(),
 });
 

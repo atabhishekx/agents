@@ -29,13 +29,23 @@ if TASK_ID is not None:
 from dotenv import load_dotenv  # noqa: E402
 from pydantic_ai import Agent  # noqa: E402
 from pydantic_ai.mcp import MCPToolset  # noqa: E402
+from pydantic_ai.models.openai import OpenAIChatModel  # noqa: E402
+from pydantic_ai.providers.openai import OpenAIProvider  # noqa: E402
 from fastmcp.client.transports import StdioTransport  # noqa: E402
 
 import board  # noqa: E402
 
 load_dotenv(override=True)
 
-MODEL = f"openai-chat:{os.environ.get('WORKER_MODEL', 'gpt-5.4-mini')}"
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+MODEL_ID = os.environ.get("WORKER_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+MODEL = OpenAIChatModel(
+    MODEL_ID,
+    provider=OpenAIProvider(
+        base_url=NVIDIA_BASE_URL,
+        api_key=os.environ["NVIDIA_API_KEY"],
+    ),
+)
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
 GOAL = "Read notes.txt, translate its contents into natural Spanish, and write the Spanish to spanish.txt."
 # Where the file tools may write: this worker's own workspace when standalone, or
