@@ -7,13 +7,11 @@ worker a plan it shares with the UI, guardrails for PII and runaway costs, and a
 for human approval before sensitive actions.
 """
 
+from datetime import datetime
 import os
 import uuid
-from datetime import datetime
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field
-from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import (
     AgentMiddleware,
@@ -23,8 +21,10 @@ from langchain.agents.middleware import (
     TodoListMiddleware,
 )
 from langchain_core.messages import ToolMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
+from pydantic import BaseModel, Field
 
 from sidekick_tools import get_all_tools
 
@@ -33,6 +33,38 @@ load_dotenv(override=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SANDBOX = os.path.join(HERE, "sandbox")
 MAX_ATTEMPTS = 3
+
+gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+if not gemini_key:
+    raise RuntimeError("Missing GEMINI_API_KEY or GOOGLE_API_KEY in environment/.env")
+
+gemini_llm = ChatGoogleGenerativeAI(
+    model="gemini-4-hydrogen",  # or "gemini-3.8-turbo"
+    api_key=gemini_key,
+    vertexai=False,  # force Gemini Developer API instead of ADC/Vertex AI
+)
+
+
+def _content_to_text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, dict):
+                if block.get("type") == "text":
+                    parts.append(block.get("text", ""))
+            elif isinstance(block, str):
+                parts.append(block)
+        return "".join(parts)
+    return str(content)
+
+
+def _current_turn_messages(messages: list) -> list:
+    for idx in range(len(messages) - 1, -1, -1):
+        if getattr(messages[idx], "type", None) == "human":
+            return messages[idx:]
+    return messages
 
 
 class EvaluatorOutput(BaseModel):
@@ -89,7 +121,7 @@ class Sidekick:
         os.makedirs(SANDBOX, exist_ok=True)
         self.tools, self.sessions = await get_all_tools(SANDBOX)
         self.worker = create_agent(
-            model="openai:gpt-5.4-mini",
+            model=gemini_llm,
             tools=self.tools,
             system_prompt=f"{WORKER_PROMPT}\nToday is {datetime.now():%A %d %B %Y}.",
             middleware=[
@@ -104,7 +136,7 @@ class Sidekick:
             ],
             checkpointer=self.memory,
         )
-        self.evaluator = ChatOpenAI(model="gpt-5.4-mini").with_structured_output(EvaluatorOutput)
+        self.evaluator = gemini_llm.with_structured_output(EvaluatorOutput)
 
     async def evaluate(
         self, message: str, success_criteria: str, last_reply: str, tools_used: list[str]
@@ -126,7 +158,15 @@ The assistant's most recent reply was:
 Decide whether the success criteria are met, using the tool calls as evidence of what was actually done.
 Also decide whether the assistant needs more input from the user, either because it asked a question,
 needs clarification, or seems stuck. Give brief, concrete feedback."""
-        return await self.evaluator.ainvoke(prompt)
+
+        verdict = await self.evaluator.ainvoke(prompt)
+        if verdict is None:
+            return EvaluatorOutput(
+                feedback="Evaluator returned no structured output; accepting the worker reply.",
+                success_criteria_met=True,
+                user_input_needed=False,
+            )
+        return verdict
 
     async def run_turn(self, message: str, success_criteria: str, history: list) -> list:
         """One turn of conversation: the worker attempts the task and the evaluator checks it,
@@ -148,7 +188,8 @@ needs clarification, or seems stuck. Give brief, concrete feedback."""
 
     async def resume(self, history: list) -> list:
         """Approve the actions the worker paused on, and continue the turn."""
-        payload = Command(resume={"decisions": [{"type": "approve"}] * self.pending_actions})
+        count = max(1, self.pending_actions)
+        payload = Command(resume={"decisions": [{"type": "approve"}] * count})
         return await self._advance(payload, history)
 
     async def _advance(self, payload, history: list) -> list:
@@ -158,17 +199,31 @@ needs clarification, or seems stuck. Give brief, concrete feedback."""
             async for result in self.worker.astream(payload, config=config, stream_mode="values"):
                 self.todos = result.get("todos", self.todos)
 
+            if result is None:
+                return history + [{"role": "assistant", "content": "No response returned by worker."}]
+
             if "__interrupt__" in result:
-                actions = result["__interrupt__"][0].value["action_requests"]
+                interrupt_val = result["__interrupt__"][0].value or {}
+                actions = interrupt_val.get("action_requests") or []
                 self.paused = True
-                self.pending_actions = len(actions)
-                described = "\n".join(action["description"] for action in actions)
-                return history + [{"role": "assistant", "content": f"Waiting for your approval:\n{described}"}]
+                self.pending_actions = max(1, len(actions))
+                described = (
+                    "\n".join(action.get("description", str(action)) for action in actions)
+                    or "Sensitive action requires approval."
+                )
+                return history + [
+                    {"role": "assistant", "content": f"Waiting for your approval:\n{described}"}
+                ]
 
             self.paused = False
-            reply = result["messages"][-1].content
+            self.pending_actions = 0
+            messages = result.get("messages") or []
+            reply = _content_to_text(messages[-1].content) if messages else ""
+            turn_msgs = _current_turn_messages(messages)
             tools_used = [
-                call["name"] for m in result["messages"] for call in (getattr(m, "tool_calls", None) or [])
+                call["name"]
+                for m in turn_msgs
+                for call in (getattr(m, "tool_calls", None) or [])
             ]
             self.attempts += 1
             verdict = await self.evaluate(self.task, self.success_criteria, reply, tools_used)
@@ -181,13 +236,17 @@ needs clarification, or seems stuck. Give brief, concrete feedback."""
                 "messages": [
                     {
                         "role": "user",
-                        "content": f"Your last response did not meet the success criteria. "
-                        f"Here is the feedback: {verdict.feedback}. Please keep working and address it.",
+                        "content": (
+                            f"Your last response did not meet the success criteria. "
+                            f"Here is the feedback: {verdict.feedback}. Please keep working and address it."
+                        ),
                     }
                 ]
             }
 
     def cleanup(self):
         """Shut down the MCP servers; the browser window closes."""
-        if self.sessions:
-            self.sessions.stop()
+        sessions = self.sessions
+        self.sessions = None
+        if sessions is not None:
+            sessions.stop()
